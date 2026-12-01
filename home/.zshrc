@@ -24,6 +24,10 @@ fi
 compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
 colors
 zstyle ':completion:*' menu select
+# Try case-insensitive prefixes first, then match anywhere in the name.
+zstyle ':completion:*' matcher-list \
+  'm:{a-zA-Z}={A-Za-z}' \
+  '+l:|=* r:|=*'
 # Keep the fallback anonymous too, even before Starship has been installed.
 PROMPT='%F{cyan}%~%f %F{green}❯%f '
 RPROMPT=''
