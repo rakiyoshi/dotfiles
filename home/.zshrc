@@ -73,7 +73,32 @@ if [[ -r "$_zsh_plugins/zsh-abbr/current/zsh-abbr.zsh" && \
   (( ! $+commands[nvim] )) || abbr --session --force --quiet vim='nvim'
 fi
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
-ZSH_AUTOSUGGEST_STRATEGY=(history)
+ZSH_AUTOSUGGEST_STRATEGY=(available_history)
+
+_zsh_autosuggest_strategy_available_history() {
+  emulate -L zsh
+  setopt EXTENDED_GLOB
+
+  local pattern="${(b)1}*" entry command_name
+  local -a command_words
+  typeset -g suggestion=''
+  if [[ -n ${ZSH_AUTOSUGGEST_HISTORY_IGNORE-} ]]; then
+    pattern="($pattern)~($ZSH_AUTOSUGGEST_HISTORY_IGNORE)"
+  fi
+
+  for entry in "${(@)history[(R)$pattern]}"; do
+    command_words=( "${(@z)entry}" )
+    command_name=${(Q)command_words[1]}
+    # Leave shell expressions and directories used by AUTO_CD eligible.
+    if [[ -n $command_name && $command_name != *[^[:alnum:]_./+-]* && ! -d $command_name ]] &&
+        ! builtin whence -- "$command_name" >/dev/null; then
+      continue
+    fi
+    suggestion=$entry
+    return
+  done
+}
+
 [[ -r "$_zsh_plugins/zsh-autosuggestions/current/zsh-autosuggestions.zsh" ]] && \
   source "$_zsh_plugins/zsh-autosuggestions/current/zsh-autosuggestions.zsh"
 # Syntax highlighting must load after other plugins and widget definitions.
