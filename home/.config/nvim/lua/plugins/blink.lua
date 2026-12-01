@@ -24,12 +24,17 @@ return {
       },
 
       fuzzy = {
-        prebuilt_binaries = {
-          force_version = "v1.0.0"
-        },
         implementation = "prefer_rust_with_warning",
       },
     },
     opts_extend = { "sources.default" },
+    config = function(_, opts)
+      local path = vim.tbl_get(require("blink.cmp.config.fuzzy").default, "frecency", "path")
+      if path and vim.fn.isdirectory(path) == 1 then
+        -- An older Rust binary may have created an LMDB directory at this path.
+        opts.fuzzy.frecency = { path = path .. ".v2" }
+      end
+      require("blink.cmp").setup(opts)
+    end,
   },
 }
