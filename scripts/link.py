@@ -15,6 +15,7 @@ MANAGED = [
     '.config/zsh', '.config/mise/config.toml', '.config/git/ignore',
     '.config/nvim',
     '.config/starship.toml',
+    '.config/ghostty/config',
     '.local/bin/wsl-ssh-agent',
 ]
 AQUA_RETIRED = ['aqua.yaml', 'aqua-checksums.json', '.config/aquaproj-aqua/aqua.yaml']
