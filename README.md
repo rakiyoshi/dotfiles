@@ -166,6 +166,14 @@ Git preserves the current identity, aliases, SSH URL rewrite, and local include.
 The GitHub credential helper uses `gh` on PATH instead of a version-specific
 absolute Aqua installation path. No credential/token files are stored here.
 
+## Ghostty
+
+`home/.config/ghostty/config` is linked to `~/.config/ghostty/config`. It uses
+0xProto Nerd Font Mono and the Monokai Pro theme, treats Option as Alt on macOS,
+and binds Cmd-D / Cmd-Shift-D to split right / down. Install the font separately
+(for example `brew install --cask font-0xproto-nerd-font`); reload the
+configuration in Ghostty with Cmd-Shift-, after editing.
+
 ## Verify
 
 Open a new terminal, then run:

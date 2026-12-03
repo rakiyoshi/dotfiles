@@ -1,0 +1,17 @@
+font-family = 0xProto Nerd Font Mono
+font-style = Regular
+font-size = 14
+
+theme = Monokai Pro
+
+background-opacity = 0.95
+window-padding-x = 8
+window-padding-y = 8
+
+cursor-style = block
+cursor-style-blink = false
+
+macos-option-as-alt = true
+
+keybind = super+d=new_split:right
+keybind = super+shift+d=new_split:down
