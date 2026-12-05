@@ -1,10 +1,6 @@
 name: Test Ubuntu tool installation
 
-on:
-  pull_request:
-  push:
-    branches: [main]
-  workflow_dispatch:
+on: [pull_request]
 
 permissions:
   contents: read
