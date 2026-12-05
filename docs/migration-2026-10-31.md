@@ -7,7 +7,6 @@ rather than fetching the older remote castle versions. The base repository is
 
 The working checkout is `~/.local/share/dotfiles`. The configuration is under
 `home/`. No submodules or castle repositories are required for the new setup.
-The previous ConEmu configuration is retained.
 
 ## Versions
 
