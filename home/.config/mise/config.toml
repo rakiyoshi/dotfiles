@@ -12,7 +12,7 @@ gh = "2.106.1"
 ecspresso = "3.0.1"
 actionlint = "1.7.12"
 aws = "2.43.3"
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 
 [settings]
 # Keep project .ruby-version/.python-version/.go-version/.node-version support.
