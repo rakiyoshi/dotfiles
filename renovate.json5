@@ -1,0 +1,39 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "docker:pinDigests",
+  ],
+
+  // Keep dependency changes subject to human review.
+  automerge: false,
+  ignoreScripts: true,
+
+  // Give new releases time to be investigated before creating update branches.
+  // Releases without a timestamp stay pending in the Dependency Dashboard.
+  minimumReleaseAge: "7 days",
+  minimumReleaseAgeBehaviour: "timestamp-required",
+  internalChecksFilter: "strict",
+
+  packageRules: [
+    {
+      // Approve potentially breaking upgrades before Renovate creates a branch.
+      matchUpdateTypes: ["major"],
+      dependencyDashboardApproval: true,
+    },
+    {
+      // Freeze an existing reference immediately; this does not upgrade it.
+      matchUpdateTypes: ["pin", "pinDigest"],
+      minimumReleaseAge: null,
+    },
+  ],
+
+  // Raise security fixes immediately, while still requiring manual merging.
+  vulnerabilityAlerts: {
+    enabled: true,
+    automerge: false,
+    minimumReleaseAge: null,
+    dependencyDashboardApproval: false,
+  },
+}
