@@ -1,25 +1,19 @@
 name: Validate Renovate configuration
 
-on:
-  pull_request:
-  push:
-    branches: [main]
-  workflow_dispatch:
+on: [pull_request]
 
 permissions:
   contents: read
 
 jobs:
   renovate-config:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 10
+    container:
+      image: ghcr.io/renovatebot/renovate:45.15.3@sha256:f4c70585410bf5dde200c00985dd518991257dad21d55e455e071269a0fbe726
+      # Checkout needs write access to the runner-mounted workspace.
+      options: --user root
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate repository configuration in strict mode
-        run: |
-          docker run --rm \
-            --volume "$PWD:/workspace:ro" \
-            --workdir /workspace \
-            --entrypoint renovate-config-validator \
-            ghcr.io/renovatebot/renovate:45.15.3@sha256:f4c70585410bf5dde200c00985dd518991257dad21d55e455e071269a0fbe726 \
-            --strict --no-global renovate.json5
+        run: renovate-config-validator --strict --no-global renovate.json5
