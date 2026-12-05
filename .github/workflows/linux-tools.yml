@@ -1,0 +1,41 @@
+name: Test Ubuntu tool installation
+
+on: [pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  linux-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install bootstrap and runtime build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zsh git curl python3 build-essential autoconf bison \
+            pkg-config libssl-dev libreadline-dev zlib1g-dev libyaml-dev libffi-dev \
+            libgmp-dev libbz2-dev libsqlite3-dev liblzma-dev tk-dev uuid-dev
+          # Match the completion-directory permissions used by the installer tests.
+          sudo chown root:root /usr/share/zsh /usr/share/zsh/vendor-completions
+          sudo chmod 755 /usr/share/zsh /usr/share/zsh/vendor-completions
+      - name: Install pinned Linux tools and plugins in an isolated home
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          test_home=$(mktemp -d)
+          echo "DOTFILES_CI_HOME=$test_home" >> "$GITHUB_ENV"
+          HOME="$test_home" XDG_CONFIG_HOME="$test_home/.config" \
+            XDG_DATA_HOME="$test_home/.local/share" XDG_STATE_HOME="$test_home/.local/state" \
+            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            /bin/bash install.sh
+      - name: Verify Linux zsh and mise
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          HOME="$DOTFILES_CI_HOME" XDG_CONFIG_HOME="$DOTFILES_CI_HOME/.config" \
+            XDG_DATA_HOME="$DOTFILES_CI_HOME/.local/share" XDG_STATE_HOME="$DOTFILES_CI_HOME/.local/state" \
+            XDG_CACHE_HOME="$DOTFILES_CI_HOME/.cache" DOTFILES_SSH_AGENT_RELAY=0 \
+            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            zsh -lic 'set -e; mise doctor; ruby --version; python --version; node --version; go version; terraform version; starship --version; aws --version; gh --version; abbr --version; (( $+functions[_zsh_autosuggest_start] )); (( $+functions[_zsh_highlight] ))'
