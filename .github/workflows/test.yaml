@@ -54,27 +54,3 @@ jobs:
           HOME="$test_home" XDG_CONFIG_HOME="$test_home/.config" XDG_CACHE_HOME="$test_home/.cache" \
             XDG_DATA_HOME="$test_home/.local/share" DOTFILES_SSH_AGENT_RELAY=0 \
             zsh -lic '[[ -o interactive ]] && [[ -r "$HOME/.config/starship.toml" ]]'
-
-  macos-tools:
-    runs-on: macos-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install native Apple Silicon tools and plugins
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          test "$(uname -m)" = arm64
-          test_home=$(mktemp -d)
-          echo "DOTFILES_CI_HOME=$test_home" >> "$GITHUB_ENV"
-          HOME="$test_home" XDG_CONFIG_HOME="$test_home/.config" \
-            XDG_DATA_HOME="$test_home/.local/share" XDG_STATE_HOME="$test_home/.local/state" \
-            /bin/bash install.sh
-      - name: Verify native zsh and mise
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          HOME="$DOTFILES_CI_HOME" XDG_CONFIG_HOME="$DOTFILES_CI_HOME/.config" \
-            XDG_DATA_HOME="$DOTFILES_CI_HOME/.local/share" XDG_STATE_HOME="$DOTFILES_CI_HOME/.local/state" \
-            XDG_CACHE_HOME="$DOTFILES_CI_HOME/.cache" \
-            zsh -lic 'set -e; mise doctor; ruby --version; python --version; node --version; go version; terraform version; starship --version; aws --version; gh --version; abbr --version; (( $+functions[_zsh_autosuggest_start] )); (( $+functions[_zsh_highlight] ))'

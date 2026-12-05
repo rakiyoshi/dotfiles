@@ -2,7 +2,7 @@
 
 One repository for zsh, mise, Git, and Vim/Neovim configuration.
 No homeshick, castles, asdf shell initialization, rbenv initialization, Prezto,
-or shell plugin manager is required. `ConEmu.xml` remains available for Windows.
+or shell plugin manager is required.
 
 ## Install
 
@@ -217,6 +217,9 @@ done
 ```
 
 GitHub Actions runs installer/rollback tests on Ubuntu and native Apple Silicon
-macOS 15. A separate macOS job installs the complete pinned toolset and plugins
-in an isolated home, then checks zsh startup and mise. The account's login shell
-is never changed by CI.
+macOS using the latest runner images in
+[`test.yaml`](.github/workflows/test.yaml). Separate
+[`linux-tools.yaml`](.github/workflows/linux-tools.yaml) and
+[`macos-tools.yaml`](.github/workflows/macos-tools.yaml) workflows install the
+complete pinned toolset and plugins in an isolated home, then check zsh startup
+and mise. The account's login shell is never changed by CI.
