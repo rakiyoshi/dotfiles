@@ -6,8 +6,11 @@
     "docker:pinDigests",
   ],
 
-  // Keep dependency changes subject to human review.
+  // Automerge only explicitly allowed non-major updates after CI succeeds.
   automerge: false,
+  automergeType: "pr",
+  platformAutomerge: false,
+  ignoreTests: false,
   ignoreScripts: true,
 
   // Give new releases time to be investigated before creating update branches.
@@ -17,6 +20,10 @@
   internalChecksFilter: "strict",
 
   packageRules: [
+    {
+      matchUpdateTypes: ["minor", "patch", "pin", "pinDigest", "digest", "lockFileMaintenance"],
+      automerge: true,
+    },
     {
       // Approve potentially breaking upgrades before Renovate creates a branch.
       matchUpdateTypes: ["major"],
@@ -29,10 +36,9 @@
     },
   ],
 
-  // Raise security fixes immediately, while still requiring manual merging.
+  // Raise security fixes immediately, using the same non-major automerge policy.
   vulnerabilityAlerts: {
     enabled: true,
-    automerge: false,
     minimumReleaseAge: null,
     dependencyDashboardApproval: false,
   },
