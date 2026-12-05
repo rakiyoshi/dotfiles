@@ -11,7 +11,7 @@ starship = "1.27.0"
 gh = "2.106.1"
 ecspresso = "3.0.1"
 actionlint = "1.7.12"
-aws = "2.40.0"
+aws = "2.43.3"
 shellcheck = "0.11.0"
 
 [settings]
