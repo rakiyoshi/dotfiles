@@ -11,6 +11,8 @@ bindkey '^U' backward-kill-line
 bindkey '^[[A' up-line-or-history
 bindkey '^[[B' down-line-or-history
 
+alias k='kubectl'
+
 _zsh_plugins="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins"
 [[ ! -d "$_zsh_plugins/zsh-abbr/current/completions" ]] || \
   fpath=("$_zsh_plugins/zsh-abbr/current/completions" $fpath)
