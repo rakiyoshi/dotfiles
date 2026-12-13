@@ -4,6 +4,17 @@ export GOPATH="$HOME/.go"
 export DENO_INSTALL="$HOME/.deno"
 export LESSCHARSET=utf-8
 
+# Share split kubeconfigs across kubectl, kubectx, completion, and Starship.
+if [[ -z ${KUBECONFIG:-} ]]; then
+  _dotfiles_kubeconfigs=(
+    "$HOME"/.kube/config(N-.)
+    "$HOME"/.kube/*.yaml(N-.) "$HOME"/.kube/*.yml(N-.)
+    "$HOME"/.kube/clusters/*.yaml(N-.) "$HOME"/.kube/clusters/*.yml(N-.)
+  )
+  (( ${#_dotfiles_kubeconfigs} == 0 )) || export KUBECONFIG="${(j.:.)_dotfiles_kubeconfigs}"
+  unset _dotfiles_kubeconfigs
+fi
+
 # Inherited fish/asdf/rbenv paths must not override mise's version selection.
 path=(${path:#${HOME}/.asdf/*})
 path=(${path:#${HOME}/.rbenv/shims})

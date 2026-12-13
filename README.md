@@ -176,9 +176,15 @@ SHA-256-verified source archive by `scripts/install-zsh-plugins.sh`. Type
 `kubectx ` followed by Tab to complete context names. For an existing installation,
 run `bash ~/.local/share/dotfiles/scripts/install-zsh-plugins.sh`, then `exec zsh -l`.
 
-Context names come from the kubeconfig, not filenames. By default kubectx uses
-`~/.kube/config`; set `KUBECONFIG` to select another file, or a colon-separated
-list of files on macOS/Linux. `~/.kube/clusters/*.yaml` is not loaded automatically.
+Context names come from the kubeconfig, not filenames. When `KUBECONFIG` is unset
+or empty, zsh automatically builds a colon-separated list from existing
+`~/.kube/config`, `~/.kube/*.yaml`, `~/.kube/*.yml`, and `.yaml`/`.yml` files in
+`~/.kube/clusters/`, in that order. Directories and backup files are excluded.
+An explicitly set, nonempty `KUBECONFIG` takes precedence. kubectl, kubectx, Tab
+completion, and Starship all use the same list; the files stay separate.
+If names overlap across files, the first definition wins. Use unique context,
+cluster, and user names across the files. If no files exist, the default lookup
+is unchanged. To rescan after adding files, run `unset KUBECONFIG; exec zsh -l`.
 Switching updates the kubeconfig's current context, so shells using the same
 configuration see the change too.
 
