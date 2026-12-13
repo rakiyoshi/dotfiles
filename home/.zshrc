@@ -6,6 +6,7 @@ HISTSIZE=50000
 SAVEHIST=50000
 setopt APPEND_HISTORY SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
 setopt AUTO_CD INTERACTIVE_COMMENTS
+WORDCHARS=${WORDCHARS//\/}
 bindkey -e
 bindkey '^U' backward-kill-line
 bindkey '^[[A' up-line-or-history

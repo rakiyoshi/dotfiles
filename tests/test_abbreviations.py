@@ -71,6 +71,16 @@ class AbbreviationIntegrationTests(unittest.TestCase):
 
             try:
                 expect('ABBR_TEST> ')
+                for line, keys, remaining in [
+                    ('ls /etc/cron.d/e2scrub_all', '\x17', 'ls /etc/cron.d/'),
+                    ('ls /etc/cron.d/e2scrub_all', '\x17\x17', 'ls /etc/'),
+                    ('ls /etc/cron.d/', '\x17', 'ls /etc/'),
+                    ('echo hello world', '\x17', 'echo hello '),
+                ]:
+                    with self.subTest(line=line, keys=keys):
+                        type_keys((line + keys + '\x18').encode())
+                        expect('CAPTURE<' + remaining + '>')
+                        expect('ABBR_TEST> ')
                 for short, expanded in [('l', 'ls'), ('ll', 'ls -l'),
                                         ('la', 'ls -la'), ('al', 'ls -la'),
                                         ('cp', 'cp -i'), ('vim', 'nvim')]:
