@@ -12,6 +12,11 @@ bindkey '^[[A' up-line-or-history
 bindkey '^[[B' down-line-or-history
 
 alias k='kubectl'
+if [[ "$OSTYPE" == darwin* ]]; then
+  alias ls='ls -G'
+else
+  alias ls='ls --color=auto'
+fi
 
 _zsh_plugins="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins"
 [[ ! -d "$_zsh_plugins/zsh-abbr/current/completions" ]] || \

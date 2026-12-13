@@ -147,6 +147,8 @@ want to override one. Ctrl-Space inserts a space without expanding.
 The former shell aliases are now abbreviations: `l` → `ls`, `ll` → `ls -l`,
 `la`/`al` → `ls -la`, and `cp` → `cp -i`. The `vim` → `nvim` abbreviation is
 available when Neovim is installed. These expand visibly on Space or Enter.
+`ls` uses terminal colors to distinguish directories and other file types on
+Linux/WSL and macOS. This also applies to `l`, `ll`, `la`, and `al`.
 
 The installer sets up the prompt and plugins automatically. To add them to an
 already linked installation, run `bash ~/.local/share/dotfiles/install.sh`, then
