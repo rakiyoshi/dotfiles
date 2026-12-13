@@ -106,6 +106,25 @@ class PlatformTests(unittest.TestCase):
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_zsh_ls_uses_platform_colors_and_keeps_arguments(self):
+        config = self.root / 'config'
+        config.mkdir()
+        (config / 'zsh').symlink_to(REPO / 'home/.config/zsh', target_is_directory=True)
+        self.stub('ls', 'printf "%s\\n" "$@"')
+        env = dict(self.env, XDG_CONFIG_HOME=str(config),
+                   XDG_DATA_HOME=str(self.root / 'data'),
+                   XDG_CACHE_HOME=str(self.root / 'cache'),
+                   ZDOTDIR=str(self.root), DOTFILES_SSH_AGENT_RELAY='0',
+                   PATH=str(self.bin) + ':/usr/bin:/bin')
+        for platform, flag in [('linux-gnu', '--color=auto'), ('darwin', '-G')]:
+            with self.subTest(platform=platform):
+                command = 'OSTYPE=' + platform + '; source ' + shlex.quote(str(REPO / 'home/.zshrc'))
+                command += "; eval 'ls -l'"
+                result = subprocess.run([shutil.which('zsh'), '-dfi', '-c', command],
+                                        env=env, capture_output=True, text=True, timeout=20)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.splitlines(), [flag, '-l'])
+
 
 if __name__ == '__main__':
     unittest.main()
