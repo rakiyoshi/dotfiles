@@ -171,6 +171,11 @@ kubectx staging    # Switch to a context named staging
 kubectx -          # Return to the previous context
 ```
 
+Zsh uses the official kubectx v0.11.0 completion script, installed from a pinned,
+SHA-256-verified source archive by `scripts/install-zsh-plugins.sh`. Type
+`kubectx ` followed by Tab to complete context names. For an existing installation,
+run `bash ~/.local/share/dotfiles/scripts/install-zsh-plugins.sh`, then `exec zsh -l`.
+
 Context names come from the kubeconfig, not filenames. By default kubectx uses
 `~/.kube/config`; set `KUBECONFIG` to select another file, or a colon-separated
 list of files on macOS/Linux. `~/.kube/clusters/*.yaml` is not loaded automatically.

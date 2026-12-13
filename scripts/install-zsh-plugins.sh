@@ -55,6 +55,11 @@ PY
   874999413d147b7ad6776077e1b756d31d68284f9ef2ef240b33a4c842f0e1d8 \
   zsh-syntax-highlighting.zsh)
 
+# mise's kubectx binary archive does not include shell completions.
+(install_plugin kubectx v0.11.0 \
+  1c8eb6b30c0067f89e5b2f9480865b0e3229a221fadddb644ce192d663c63907 \
+  completion/_kubectx.zsh ahmetb/kubectx)
+
 # zsh-abbr v6.5.2 references this exact helper revision as a Git submodule.
 # Install it explicitly: even the published release archive omits its contents.
 queue_revision=9e9908225935f2f60d7d41947eb04f3af3c749fe

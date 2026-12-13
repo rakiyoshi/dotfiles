@@ -19,6 +19,8 @@ else
 fi
 
 _zsh_plugins="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins"
+[[ ! -d "$_zsh_plugins/kubectx/current/completion" ]] || \
+  fpath=("$_zsh_plugins/kubectx/current/completion" $fpath)
 [[ ! -d "$_zsh_plugins/zsh-abbr/current/completions" ]] || \
   fpath=("$_zsh_plugins/zsh-abbr/current/completions" $fpath)
 autoload -Uz compinit colors
