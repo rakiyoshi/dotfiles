@@ -13,6 +13,7 @@ bindkey '^[[A' up-line-or-history
 bindkey '^[[B' down-line-or-history
 
 alias k='kubectl'
+alias kctx='kubectx'
 if [[ "$OSTYPE" == darwin* ]]; then
   alias ls='ls -G'
 else

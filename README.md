@@ -171,6 +171,8 @@ kubectx staging    # Switch to a context named staging
 kubectx -          # Return to the previous context
 ```
 
+The `kctx` alias runs `kubectx`, including its arguments and Tab completion.
+
 Zsh uses the official kubectx v0.11.0 completion script, installed from a pinned,
 SHA-256-verified source archive by `scripts/install-zsh-plugins.sh`. Type
 `kubectx ` followed by Tab to complete context names. For an existing installation,
