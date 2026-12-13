@@ -108,8 +108,11 @@ and run `mise install` directly if you prefer.
 ## zsh
 
 The shell uses [Starship](https://starship.rs/) with a compact two-line prompt:
-cyan directory, purple Git branch, Git status, and the duration of commands that
-take at least two seconds. The prompt character turns red when a command fails.
+cyan directory, purple Git branch, Git status, the Kubernetes context and namespace
+in yellow (for example, `k8s:staging/default`), and the duration of commands that
+take at least two seconds. Kubernetes information reflects context changes made
+with `kubectx` and follows `KUBECONFIG`, falling back to `~/.kube/config` when unset; it is hidden
+when no current context is available. The prompt character turns red when a command fails.
 Username and hostname are hidden, including over SSH. No Nerd Font is required.
 
 [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) suggests
@@ -153,6 +156,21 @@ The shell also has completion, shared history, the abbreviations
 from the fish configuration, and mise/direnv activation. Go, Cargo, npm-global,
 Deno, Neovim, and Codex paths are preserved. Machine settings can be added
 to `~/.zshrc.local`; the previous `~/.zshrc_local` spelling is also supported.
+
+[`kubectx`](https://github.com/ahmetb/kubectx) is pinned and installed by mise.
+Run `mise install kubectx` to add it to an already linked installation, then use:
+
+```sh
+kubectx            # List available contexts
+kubectx staging    # Switch to a context named staging
+kubectx -          # Return to the previous context
+```
+
+Context names come from the kubeconfig, not filenames. By default kubectx uses
+`~/.kube/config`; set `KUBECONFIG` to select another file, or a colon-separated
+list of files on macOS/Linux. `~/.kube/clusters/*.yaml` is not loaded automatically.
+Switching updates the kubeconfig's current context, so shells using the same
+configuration see the change too.
 
 On WSL, when `socat` and `npiperelay.exe` are present, `wsl-ssh-agent` reuses or
 starts the Windows OpenSSH agent relay. Logs are in
