@@ -14,6 +14,7 @@ bindkey '^[[B' down-line-or-history
 
 alias k='kubectl'
 alias kctx='kubectx'
+alias actx='awsctx'
 if [[ "$OSTYPE" == darwin* ]]; then
   alias ls='ls -G'
 else
@@ -33,6 +34,7 @@ if [[ -L /usr/share/zsh/vendor-completions/_docker && ! -e /usr/share/zsh/vendor
   fpath=("${XDG_CONFIG_HOME:-$HOME/.config}/zsh/completions" $fpath)
 fi
 compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
+source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/awsctx.zsh"
 colors
 zstyle ':completion:*' menu select
 # Try case-insensitive prefixes first, then match anywhere in the name.
