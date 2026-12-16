@@ -115,6 +115,13 @@ with `kubectx` and follows `KUBECONFIG`, falling back to `~/.kube/config` when u
 when no current context is available. The prompt character turns red when a command fails.
 Username and hostname are hidden, including over SSH. No Nerd Font is required.
 
+Git changes appear in brackets next to the branch, for example `git:main [!1+2?3]`:
+`!1` (yellow) means one modified file with unstaged changes, `+2` (green) means
+two staged additions/modifications, and `?3` (red) means three untracked files.
+A file with both staged and unstaged changes contributes to both counts. Other Git status symbols,
+such as deletions, renames, conflicts, and ahead/behind indicators, remain visible.
+The brackets are hidden when there is no status to show.
+
 [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) suggests
 commands from history in gray (press Right Arrow to accept), and
 [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)
