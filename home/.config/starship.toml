@@ -17,8 +17,11 @@ style = 'bold #cba6f7'
 format = '[git:$branch]($style) '
 
 [git_status]
-style = '#f9e2af'
-format = '([$all_status$ahead_behind]($style) )'
+style = 'bold #f9e2af'
+format = '([\[$all_status$ahead_behind\]]($style) )'
+modified = '!${count}'
+staged = '[+${count}](bold #a6e3a1)'
+untracked = '[?${count}](bold #f38ba8)'
 
 [kubernetes]
 disabled = false
