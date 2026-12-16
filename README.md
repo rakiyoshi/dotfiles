@@ -79,7 +79,7 @@ Renovate. See `docs/` for historical migration versions and decisions.
 Installations are native mise installs, independent of the old asdf runtimes.
 Previously installed Ruby gems and Python packages are not automatically copied.
 
-The global mise configuration pins GitHub CLI, ecspresso, AWS CLI, Actionlint,
+The global mise configuration pins GitHub CLI, ecspresso, AWS CLI, fzf, Actionlint,
 ShellCheck, and the runtimes and tools listed in the configuration.
 
 The first Go/Terraform version in each list is the default. Secondary versions
@@ -189,6 +189,22 @@ cluster, and user names across the files. If no files exist, the default lookup
 is unchanged. To rescan after adding files, run `unset KUBECONFIG; exec zsh -l`.
 Switching updates the kubeconfig's current context, so shells using the same
 configuration see the change too.
+
+`awsctx` (alias `actx`) switches AWS profiles the same way. It sets `AWS_PROFILE`
+in the current shell only, so other terminals keep their own profile:
+
+```sh
+awsctx             # Pick with fzf (pinned by mise), or list when not a terminal
+awsctx staging     # Switch to the profile named staging
+awsctx -           # Return to the previous profile
+awsctx -u          # Unset AWS_PROFILE
+```
+
+Profile names, including Tab completion, come from the section headers of
+`~/.aws/config` and `~/.aws/credentials` (or `AWS_CONFIG_FILE` and
+`AWS_SHARED_CREDENTIALS_FILE`). The prompt shows the active profile and region in
+orange (for example, `aws:staging/ap-northeast-1`); Starship hides it when the
+profile has no credentials, SSO, or credential process configured.
 
 On WSL, when `socat` and `npiperelay.exe` are present, `wsl-ssh-agent` reuses or
 starts the Windows OpenSSH agent relay. Logs are in

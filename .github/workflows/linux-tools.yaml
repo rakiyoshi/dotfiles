@@ -38,4 +38,4 @@ jobs:
             XDG_DATA_HOME="$DOTFILES_CI_HOME/.local/share" XDG_STATE_HOME="$DOTFILES_CI_HOME/.local/state" \
             XDG_CACHE_HOME="$DOTFILES_CI_HOME/.cache" DOTFILES_SSH_AGENT_RELAY=0 \
             PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-            zsh -lic 'set -e; mise doctor; ruby --version; python --version; node --version; go version; terraform version; kubectx --version; starship --version; aws --version; gh --version; abbr --version; (( $+functions[_zsh_autosuggest_start] )); (( $+functions[_zsh_highlight] ))'
+            zsh -lic 'set -e; mise doctor; ruby --version; python --version; node --version; go version; terraform version; kubectx --version; fzf --version; starship --version; aws --version; gh --version; abbr --version; (( $+functions[_zsh_autosuggest_start] )); (( $+functions[_zsh_highlight] ))'
