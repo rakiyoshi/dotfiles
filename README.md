@@ -79,7 +79,7 @@ Renovate. See `docs/` for historical migration versions and decisions.
 Installations are native mise installs, independent of the old asdf runtimes.
 Previously installed Ruby gems and Python packages are not automatically copied.
 
-The global mise configuration pins GitHub CLI, ecspresso, AWS CLI, Actionlint,
+The global mise configuration pins GitHub CLI, ecspresso, AWS CLI, fzf, Actionlint,
 ShellCheck, and the runtimes and tools listed in the configuration.
 
 The first Go/Terraform version in each list is the default. Secondary versions
@@ -194,7 +194,7 @@ configuration see the change too.
 in the current shell only, so other terminals keep their own profile:
 
 ```sh
-awsctx             # Pick with fzf when installed, otherwise list (current marked *)
+awsctx             # Pick with fzf (pinned by mise), or list when not a terminal
 awsctx staging     # Switch to the profile named staging
 awsctx -           # Return to the previous profile
 awsctx -u          # Unset AWS_PROFILE
