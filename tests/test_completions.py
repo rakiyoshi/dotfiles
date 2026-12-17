@@ -9,7 +9,7 @@ import unittest
 REPO = Path(__file__).resolve().parents[1]
 
 
-class KubectlCompletionTests(unittest.TestCase):
+class CliCompletionTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get('DOTFILES_TEST_PLUGIN_DATA'),
                          'Set DOTFILES_TEST_PLUGIN_DATA to installed plugin data')
     def test_official_kubectx_completion_lists_contexts(self):
@@ -37,7 +37,7 @@ class KubectlCompletionTests(unittest.TestCase):
             self.assertIn("'staging'", result.stdout)
             self.assertIn("'production'", result.stdout)
 
-    def test_completion_with_and_without_kubectl_after_mise_activation(self):
+    def test_completion_with_and_without_cli_tools_after_mise_activation(self):
         for installed in (False, True):
             with self.subTest(installed=installed), tempfile.TemporaryDirectory() as tmp:
                 home = Path(tmp)
@@ -56,6 +56,7 @@ class KubectlCompletionTests(unittest.TestCase):
                                 "echo 'path=(\"$HOME/tools\" $path)'\n")
                 mise.chmod(0o755)
                 if installed:
+                    (tools / 'aws_completer').symlink_to(shutil.which('uname'))
                     kubectl = tools / 'kubectl'
                     kubectl.write_text('#!/bin/sh\n'
                                        '[ "$*" = "completion zsh" ] || exit 1\n'
@@ -69,6 +70,7 @@ class KubectlCompletionTests(unittest.TestCase):
                 command += '\nprint -r -- "alias=$aliases[k]"'
                 command += '\nprint -r -- "completion=${_comps[kubectl]-}"'
                 command += '\n(( ! $+functions[_kubectl] )) || _kubectl'
+                command += '\nprint -r -- "aws=${_comps[aws]-}"'
                 env = dict(os.environ, HOME=tmp, PATH=str(commands),
                            HOMEBREW_PREFIX=str(home / 'homebrew'),
                            XDG_CONFIG_HOME=str(REPO / 'home/.config'),
@@ -81,6 +83,8 @@ class KubectlCompletionTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(result.stderr, '')
                 self.assertIn('alias=kubectl\n', result.stdout)
+                aws = '_bash_complete -C aws_completer' if installed else ''
+                self.assertIn(f'aws={aws}\n', result.stdout)
                 expected = 'completion=_kubectl\n' if installed else 'completion=\n'
                 self.assertIn(expected, result.stdout)
                 self.assertEqual('completion-loaded\n' in result.stdout, installed)

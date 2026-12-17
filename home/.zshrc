@@ -49,6 +49,11 @@ RPROMPT=''
 if (( $+commands[mise] )); then
   eval "$(mise activate zsh)"
 fi
+if (( $+commands[aws_completer] )); then
+  autoload -Uz bashcompinit
+  bashcompinit
+  complete -C aws_completer aws
+fi
 if (( $+commands[kubectl] )); then
   source <(kubectl completion zsh)
 fi
